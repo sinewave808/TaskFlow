@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow — учебное веб-приложение для управления задачами">
+  <title>TaskFlow — Планируй проще</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home" data-route="home">TaskFlow</a>
+    <nav class="desktop-nav" aria-label="Основное меню">
+      <a href="#home" data-route="home">Главная</a>
+      <a href="#tasks" data-route="tasks">Задачи</a>
+      <a href="#about" data-route="about">О сервисе</a>
+    </nav>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div id="mobile-menu" class="mobile-menu" hidden>
+  <nav aria-label="Мобильное меню">
+    <a href="#home" data-route="home">Главная</a>
+    <a href="#tasks" data-route="tasks">Задачи</a>
+    <a href="#about" data-route="about">О сервисе</a>
+    <button type="button" class="menu-close">Закрыть</button>
+  </nav>
+</div>
+<main id="main">
+  <div class="network-state container" id="loading-state" role="status" hidden><span class="spinner" aria-hidden="true"></span><span>Загрузка задач с сервера…</span></div>
+  <div class="network-error container" id="load-error" role="alert" hidden><span id="load-error-text">Не удалось загрузить задачи.</span><button type="button" id="retry-load">Повторить</button></div>
+  <section class="page" id="home" aria-labelledby="hero-title">
+    <div class="hero"><div class="container hero-inner">
+      <div class="hero-copy"><h1 id="hero-title">Планируй проще</h1><p>Организуй задачи, отслеживай прогресс и держи важное под контролем.</p><a href="#tasks" class="primary-button" data-route="tasks">Начать</a></div>
+      <div class="hero-art" aria-hidden="true"><strong>TASK</strong><span>plan • focus • done</span></div>
+    </div></div>
+    <section class="tasks-preview container" aria-labelledby="current-title"><h2 id="current-title">Актуальные задачи</h2><div class="card-grid" id="home-cards"></div></section>
+    <section class="quick-add"><div class="container quick-inner"><div><h2>Быстрое добавление</h2><p>Создай новую задачу за пару секунд.</p></div><form class="quick-form" id="quick-form" novalidate><label class="sr-only" for="quick-title">Название задачи</label><input id="quick-title" name="title" type="text" placeholder="Название задачи..." required minlength="3" maxlength="80"><button type="submit" aria-label="Добавить задачу" title="Добавить задачу">+</button><span class="form-message" id="quick-message" role="status"></span></form></div></section>
+  </section>
+  <section class="page tasks-page container" id="tasks" aria-labelledby="tasks-title" hidden><h1 id="tasks-title">Задачи</h1><div class="card-grid" id="all-cards"></div><button class="primary-button add-task" type="button" id="open-modal">Добавить задачу</button></section>
+  <section class="page about-page container" id="about" aria-labelledby="about-title" hidden><h1 id="about-title">О TaskFlow</h1><p class="about-description">TaskFlow — учебный концепт веб-приложения для управления задачами. Интерфейс построен на единой сетке, повторно используемых компонентах и адаптивной структуре для desktop и mobile.</p><div class="values"><article><h2>Понятно</h2><p>Простая навигация и ясная иерархия.</p></article><article><h2>Адаптивно</h2><p>Одинаковая логика на разных экранах.</p></article><article><h2>Системно</h2><p>Компоненты, варианты и единые стили.</p></article></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><strong>TaskFlow</strong><small>© 2026 Учебный макет</small></div></footer>
+<div class="modal-backdrop" id="task-modal" hidden><section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-x" type="button" id="close-modal" aria-label="Закрыть окно">×</button><h2 id="modal-title">Новая задача</h2><form id="modal-form" novalidate><label for="task-title">Название задачи</label><input id="task-title" name="title" placeholder="Например, подготовить отчёт" required minlength="3" maxlength="80"><label for="task-description">Описание</label><textarea id="task-description" name="description" placeholder="Коротко о задаче" maxlength="200" rows="3"></textarea><label for="task-deadline">Срок</label><select id="task-deadline" name="deadline"><option>Сегодня</option><option>Завтра</option><option>На неделе</option></select><p class="form-message" id="modal-message" role="status"></p><button class="primary-button" type="submit">Создать задачу</button></form></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
